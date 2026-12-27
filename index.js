@@ -15,6 +15,7 @@ const message = document.getElementById('message');
 const diceSound = new Audio('assets/dice.ogg');
 const attackSound = new Audio('assets/attack.ogg');
 const allySound = new Audio('assets/ally.ogg');
+const rhysSound = new Audio('assets/rhys.m4a');
 const paul1 = new Audio('assets/paul1.ogg');
 const paul2 = new Audio('assets/paul2.ogg');
 const paul3 = new Audio('assets/paul3.ogg');
@@ -188,7 +189,10 @@ function nextTurn() {
         currentPlayerIndex = 0;
     }
 
-    if((levenshteinDistance('ally', players[currentPlayerIndex])<= 2) || levenshteinDistance('allison', players[currentPlayerIndex])<= 2){
+    if (players[currentPlayerIndex].toLowerCase() === 'rhys') {
+        rhysSound.currentTime = 0;
+        rhysSound.play();
+    } else if((levenshteinDistance('ally', players[currentPlayerIndex])<= 2) || levenshteinDistance('allison', players[currentPlayerIndex])<= 2){
         allySound.play();
     }
     else if(levenshteinDistance('paul', players[currentPlayerIndex])<=2){
